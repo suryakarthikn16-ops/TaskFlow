@@ -16,6 +16,12 @@ if (!process.env.JWT_SECRET) {
   process.exit(1);
 }
 
+console.log("DB_USER loaded:", process.env.DB_USER ? "YES" : "NO");
+console.log(
+  "DB_USER prefix present:",
+  process.env.DB_USER?.includes(".") ? "YES" : "NO"
+);
+
 const db = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
