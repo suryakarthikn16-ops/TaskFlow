@@ -30,8 +30,9 @@ const authInputStyle = {
 function App() {
   const [tasks, setTasks] = useState([]);
   const [loadingTasks, setLoadingTasks] = useState(true);
-  const API_URL = "http://localhost:5000/api/tasks";
-  const AUTH_URL = "http://localhost:5000/api";
+  const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  const API_URL = `${API_BASE_URL}/tasks`;
+  const AUTH_URL = API_BASE_URL;
 
   // Authentication state
   const [authUser, setAuthUser] = useState(() => {
